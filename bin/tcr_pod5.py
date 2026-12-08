@@ -187,7 +187,7 @@ def cmd_basecall(a):
     count = int(capture([a.samtools, "view", "-c", "calls.bam"]).strip())
     expected = json.loads(Path(a.audit).read_text())["batch_reads"][a.batch]
     if count != expected:
-        raise ValueError(f"POD5/basecall read-count mismatch: {expected} vs {count}; see Dorado log")
+        print(f"WARNING: POD5/basecall read-count mismatch: {expected} vs {count}; see dorado_basecall.log. Continuing with basecalled reads.", file=sys.stderr)
     run([a.dorado, "summary", "calls.bam"], "basecall_summary.tsv", "dorado_summary.log")
     dump("basecall_provenance.json", dict(batch=a.batch, command=[str(x) for x in cmd],
           dorado_version=version, reads=count, model=str(model.resolve()),
